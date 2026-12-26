@@ -1,0 +1,18 @@
+{
+  "id": "/admin/",
+  "name": "Riyo Admin",
+  "short_name": "Riyo Admin",
+  "description": "Riyo chips orders, products, delivery zones and settings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2B160C",
+  "theme_color": "#2B160C",
+  "lang": "ht",
+  "icons": [
+    { "src": "../icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/admin-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
