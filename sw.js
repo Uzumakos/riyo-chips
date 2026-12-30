@@ -1,10 +1,10 @@
 // Riyo chips service worker: app shell cached for fast, offline-friendly loading.
 // Bump VERSION whenever you deploy changes so phones pick up the new files.
-const VERSION = "riyo-v1.4.0";
+const VERSION = "riyo-v1.5.0";
 const SHELL = [
   "./", "index.html", "config.js", "manifest.webmanifest",
   "css/style.css", "js/core.js", "js/i18n.js", "js/hands.js", "js/api.js", "js/app.js",
-  "assets/logo.png", "assets/logo-holiday.png", "assets/pack.png", "assets/hand-man.webp", "assets/hand-woman.webp", "assets/product-1-sq.jpg", "assets/product-2-sq.jpg",
+  "assets/logo.png", "assets/logo-holiday.png", "assets/pack.png", "assets/hand-man.webp", "assets/hand-woman.webp", "assets/product-1-sq.jpg", "assets/product-2-sq.jpg", "assets/pay-moncash.png", "assets/pay-natcash.png",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon.png"
 ];
 self.addEventListener("install", (e) => {
