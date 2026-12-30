@@ -107,7 +107,7 @@
     let l = d.loyalty.find(x => x.phone === order.phone);
     if (!l) { l = { phone: order.phone, name: order.customer_name, stamps: 0, free_packs: 0, total_packs: 0, rewards: 0 }; d.loyalty.push(l); }
     const packs = (order.items || []).reduce((a, i) => a + C.num(i.qty), 0);
-    Object.assign(l, C.addStamps(l, packs, C.num(d.settings.loyalty_stamps_needed, 10), order.loyalty_redeemed), { name: order.customer_name, updated: new Date().toISOString() });
+    Object.assign(l, C.addStamps(l, packs, C.num(d.settings.loyalty_stamps_needed, 10), false), { name: order.customer_name, updated: new Date().toISOString() });
     delete l.completed; order.loyalty_done = true;
   }
 
@@ -142,6 +142,7 @@
       };
       if (order.account_request) requestAccount(d, order.phone, order.customer_name);
       if (calc.promo) { const pr = C.findPromo(calc.promo, d.promos); pr.uses = C.num(pr.uses) + 1; }
+      if (calc.loyaltyRedeemed) { const lr = d.loyalty.find(x => x.phone === order.phone); if (lr) { lr.free_packs = Math.max(0, C.num(lr.free_packs) - 1); lr.rewards = C.num(lr.rewards) + 1; } }
       d.orders.push(order);
       return { order, automation: false };
     },
@@ -208,6 +209,10 @@
       if (x.paid !== undefined) o.paid = !!x.paid;
       if (x.delivery_fee !== undefined) { o.delivery_fee = C.num(x.delivery_fee); o.total = o.subtotal + o.delivery_fee - o.discount; }
       if (o.status === "delivered") creditLoyalty(d, o);
+      if (o.status === "canceled" && !o.loyalty_done) {
+        if (o.loyalty_redeemed) { const lr = d.loyalty.find(v => v.phone === o.phone); if (lr) { lr.free_packs = C.num(lr.free_packs) + 1; lr.rewards = Math.max(0, C.num(lr.rewards) - 1); } }
+        o.loyalty_done = true;
+      }
       return o;
     },
     saveProduct(d, x) { if (!x.id) x.id = "p" + Date.now(); return upsert(d.products, x, "id"); },
