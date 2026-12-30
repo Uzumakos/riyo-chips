@@ -1,6 +1,6 @@
 // Riyo Admin service worker: lets the admin install as its own app.
 // Network first, nothing about orders is cached; only the page shell is kept for a quick start.
-const VERSION = "riyo-admin-v3";
+const VERSION = "riyo-admin-v4";
 const SHELL = ["./", "../css/style.css", "../config.js", "../js/core.js", "../js/i18n.js", "../js/api.js", "../js/admin.js",
   "../icons/admin-192.png", "../assets/logo.png", "../assets/logo-holiday.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
